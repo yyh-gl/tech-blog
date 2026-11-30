@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var root = document.documentElement;
   var toggle = document.querySelector('.theme-toggle');
   var media = window.matchMedia('(prefers-color-scheme: dark)');
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function readStoredTheme() {
     var stored = null;
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var run = function () {
         applyTheme(next);
       };
-      if (!reducedMotion && document.startViewTransition) {
+      if (!reducedMotionMedia.matches && document.startViewTransition) {
         document.startViewTransition(run);
       } else {
         run();
