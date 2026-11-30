@@ -36,6 +36,7 @@
   --footer-text-muted: light-dark(color-mix(in srgb, #F5EEDF 92%, #4F6B3F), color-mix(in srgb, #EDE4D3 80%, #1F2E26));
   --footer-strip-ratio: 6.67;
 
+  --hero-band-h-sp: 220px;
   --scene-ratio: 21 / 9;
   --capy-x: 63%;
   --capy-bottom: 6%;
@@ -84,10 +85,6 @@ a {
   color: var(--primary);
   text-decoration: none;
   transition: color .2s;
-}
-
-a:hover {
-  color: var(--primary);
 }
 
 /* ── Navigation ────────────────────────────────────── */
@@ -151,7 +148,8 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
+  margin-left: 0;
+  order: 1;
   width: 34px;
   height: 34px;
   padding: 0;
@@ -510,7 +508,7 @@ a:hover {
 .post-card-title {
   font-family: var(--font-heading);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   margin-bottom: .5rem;
   flex: 1;
@@ -1461,8 +1459,14 @@ code[class*="language-"], pre[class*="language-"] {
     grid-template-columns: 1fr;
   }
 
+  .theme-toggle {
+    margin-left: auto;
+    order: 0;
+  }
+
   .nav-toggle {
     display: flex;
+    margin-left: 0;
   }
 
   .nav-links {
@@ -1520,11 +1524,11 @@ code[class*="language-"], pre[class*="language-"] {
 @media (max-width: 600px) {
   .hero-band {
     aspect-ratio: auto;
-    height: 220px;
+    height: var(--hero-band-h-sp);
   }
 
   .hero-stage {
-    --stage-w: max(100%, 220px * var(--scene-ratio));
+    --stage-w: max(100%, var(--hero-band-h-sp) * var(--scene-ratio));
     bottom: 0;
     top: auto;
     width: var(--stage-w);

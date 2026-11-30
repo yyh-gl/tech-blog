@@ -5,11 +5,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function readStoredTheme() {
+    var stored = null;
     try {
-      return localStorage.getItem('theme');
-    } catch (e) {
-      return null;
-    }
+      stored = localStorage.getItem('theme');
+    } catch (e) {}
+    return (stored === 'light' || stored === 'dark') ? stored : null;
   }
 
   function writeStoredTheme(theme) {
