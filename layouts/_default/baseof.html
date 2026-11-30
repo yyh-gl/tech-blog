@@ -7,6 +7,7 @@
   <meta name="description" content="{{ .Description | default .Site.Params.meta.description }}">
   <meta name="author" content="{{ .Params.author | default .Site.Params.meta.author }}">
   <meta name="color-scheme" content="light dark">
+  {{ partial "validate-illustrations.html" . }}
 
   <script>
     (function () {
@@ -51,7 +52,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}?v={{ substr (crypto.SHA1 (readFile "static/css/style.css")) 0 8 }}">
   <link rel="stylesheet" href="{{ "/css/prism.css" | relURL }}">
 
   <!-- Font Awesome -->

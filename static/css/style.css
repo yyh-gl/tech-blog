@@ -53,6 +53,45 @@
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 
+/* light-dark()未対応ブラウザ用のフォールバック（固定色、昼を既定にOS設定で夜へ） */
+@supports not (color: light-dark(#fff, #000)) {
+  :root {
+    --bg: #F5EEDF;
+    --text: #3A2E26;
+    --text-muted: #6B5A4C;
+    --primary: #3F6B47;
+    --primary-strong: #345A3B;
+    --accent: #D9692E;
+    --line: #3A2E26;
+    --surface: #EDE3CC;
+    --btn-text: #F5EEDF;
+    --inline-code-bg: #E3D5B8;
+    --inline-code-text: #5A3A28;
+    --footer-bg: #4F6B3F;
+    --footer-text: #F5EEDF;
+    --footer-text-muted: color-mix(in srgb, #F5EEDF 92%, #4F6B3F);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1A2233;
+      --text: #EDE4D3;
+      --text-muted: #B8ADA0;
+      --primary: #8DBF8A;
+      --primary-strong: #A7D1A4;
+      --accent: #F2A65A;
+      --line: rgba(237, 228, 211, .4);
+      --surface: #222B40;
+      --btn-text: #1A2233;
+      --inline-code-bg: #2A3850;
+      --inline-code-text: #D9CBB5;
+      --footer-bg: #1F2E26;
+      --footer-text: #EDE4D3;
+      --footer-text-muted: color-mix(in srgb, #EDE4D3 80%, #1F2E26);
+    }
+  }
+}
+
 /* ── Reset ─────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
