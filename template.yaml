@@ -12,7 +12,7 @@ category:
   start:
     px: 113
     py: 211
-  fgHexColor: "#E5B52A"
+  fgHexColor: "#F2A65A"
   fontSize: 42
   fontStyle: Regular
 info:
@@ -27,7 +27,7 @@ tags:
     px: 350
     py: 120
   fgHexColor: "#FFFFFF"
-  bgHexColor: "#7F7776"
+  bgHexColor: "#2A4A34"
   fontSize: 22
   fontStyle: Medium
   boxAlign: Left
