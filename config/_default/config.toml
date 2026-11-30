@@ -32,6 +32,21 @@ paragraph = "技術ネタ中心のブログです。<br>主な扱いはバック
 src = "img/main/logo.webp"
 alt = "yyh-gl's icon"
 
+[params.illustrations]
+heroDay = "/img/site/camp/placeholder/hero-day.svg"
+heroNight = "/img/site/camp/placeholder/hero-night.svg"
+footerDay = "/img/site/camp/placeholder/footer-day.svg"
+footerNight = "/img/site/camp/placeholder/footer-night.svg"
+notFoundDay = "/img/site/camp/placeholder/404-day.svg"
+notFoundNight = "/img/site/camp/placeholder/404-night.svg"
+
+[params.illustrations.icons]
+latest = "/img/site/camp/placeholder/icon-mug.svg"
+blog = "/img/site/camp/placeholder/icon-lantern.svg"
+categories = "/img/site/camp/placeholder/icon-signpost.svg"
+stats = "/img/site/camp/placeholder/icon-binoculars.svg"
+about = "/img/site/camp/placeholder/icon-tent.svg"
+
 [params.social]
 github = "yyh-gl"
 linkedin = "yyh-gl"
