@@ -190,6 +190,10 @@ a {
   background: var(--primary-tint);
 }
 
+/* orderでPCのみ視覚順を末尾へ動かす。DOM順はTab順にも使われるため、
+   PC・モバイル両方の視覚順をDOM順だけで一致させようとすると要求が構造的に矛盾する
+   （モバイルで開くドロップダウンをDOM末尾に置く必要があるが、PCではtheme-toggleを
+   nav-linksの後ろに置く必要がある）。既知の制約として、PCのこのボタン1個に限定する */
 .theme-toggle {
   display: none;
   align-items: center;
