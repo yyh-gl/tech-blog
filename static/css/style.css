@@ -42,7 +42,7 @@
   --capy-w: 12%;
   --fire-x: 55%;
   --fire-y: 84%;
-  --hero-focus-x: 58%;
+  --hero-focus-x: .58;
 
   --font-heading: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
   --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
@@ -88,8 +88,6 @@ a {
 
 a:hover {
   color: var(--primary);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
 }
 
 /* ── Navigation ────────────────────────────────────── */
@@ -145,7 +143,7 @@ a:hover {
 }
 
 .nav-links a:hover, .nav-links a.active {
-  color: var(--primary);
+  color: var(--primary-strong);
   background: var(--primary-tint);
 }
 
@@ -166,7 +164,7 @@ a:hover {
 }
 
 .theme-toggle:hover {
-  color: var(--primary);
+  color: var(--primary-strong);
   background: var(--primary-tint);
 }
 
@@ -405,7 +403,7 @@ a:hover {
 
 .hero-social a:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary-strong);
   background: var(--primary-tint);
 }
 
@@ -418,8 +416,8 @@ a:hover {
 }
 
 .section-header .section-icon {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
 }
 
 .section-header h2 {
@@ -510,6 +508,7 @@ a:hover {
 }
 
 .post-card-title {
+  font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
@@ -601,6 +600,7 @@ a:hover {
 
 .view-more a:hover {
   border-color: var(--primary);
+  color: var(--primary-strong);
   background: var(--primary-tint);
 }
 
@@ -944,8 +944,8 @@ a:hover {
 }
 
 .list-header .section-icon {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
 }
 
 .list-count {
@@ -988,7 +988,7 @@ a:hover {
 
 .taxonomy-item a:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary-strong);
   background: var(--primary-tint);
 }
 
@@ -1031,7 +1031,7 @@ a:hover {
 
 .pagination .active .page-link {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary-strong);
   background: var(--primary-tint);
 }
 
@@ -1114,7 +1114,7 @@ a:hover {
 }
 
 .about-social a:hover {
-  color: var(--primary);
+  color: var(--primary-strong);
   border-color: var(--primary);
   background: var(--primary-tint);
 }
@@ -1334,9 +1334,12 @@ a:hover {
 }
 
 .site-footer {
+  text-align: center;
+}
+
+.footer-body {
   background: var(--footer-bg);
   padding: 1.5rem;
-  text-align: center;
 }
 
 .footer-inner {
@@ -1521,12 +1524,10 @@ code[class*="language-"], pre[class*="language-"] {
   }
 
   .hero-stage {
-    left: 50%;
-    bottom: auto;
-    top: 0;
-    width: auto;
-    height: 100%;
-    min-width: 100%;
-    transform: translateX(calc(-1 * var(--hero-focus-x)));
+    --stage-w: max(100%, 220px * var(--scene-ratio));
+    bottom: 0;
+    top: auto;
+    width: var(--stage-w);
+    left: clamp(100% - var(--stage-w), calc(50% - var(--stage-w) * var(--hero-focus-x)), 0px);
   }
 }
