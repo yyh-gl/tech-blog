@@ -1,9 +1,6 @@
 {{ define "main" }}
 <section class="hero">
   <div class="hero-text">
-    <div class="hero-terminal">
-      <span class="prompt">$ </span><span class="cmd">cat title.txt</span>
-    </div>
     <div class="hero-title-row">
       <h1>{{ .Site.Title }}</h1>
       <div class="hero-capybara hero-capybara--sp">
@@ -58,7 +55,8 @@
 {{ $posts = $posts | first 6 }}
 
 <div class="section-header">
-  <h2><span class="cmd-prefix">$ ls </span><span class="cmd-text">./blog/</span></h2>
+  <img class="section-icon" src="{{ .Site.Params.illustrations.icons.latest | relURL }}" width="48" height="48" alt="">
+  <h2>新着記事</h2>
   <div class="divider"></div>
 </div>
 

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="list-header">
   <h1>
-    <span class="prompt">$ </span>
+    {{ partial "section-icon.html" . }}
     {{ .Title }}
   </h1>
   {{ if .Pages }}
@@ -10,7 +10,7 @@
 </div>
 
 {{ if .Content }}
-  <div class="post-content" style="margin-bottom:2rem;">{{ .Content }}</div>
+  <div class="post-content list-content">{{ .Content }}</div>
 {{ end }}
 
 {{ if .Pages }}
@@ -23,6 +23,6 @@
 
   {{ template "_internal/pagination.html" . }}
 {{ else if not .Content }}
-  <p style="color:var(--text-muted);font-family:var(--font-mono)">// No posts found</p>
+  <p class="list-empty">記事がありません</p>
 {{ end }}
 {{ end }}

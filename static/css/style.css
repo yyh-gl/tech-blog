@@ -913,6 +913,15 @@ a:hover {
   margin-top: .5rem;
 }
 
+.list-content {
+  margin-bottom: 2rem;
+}
+
+.list-empty {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
 /* ── Taxonomy (categories/tags) ────────────────────── */
 .taxonomy-grid {
   display: flex;

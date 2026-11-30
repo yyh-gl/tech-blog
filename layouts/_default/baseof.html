@@ -67,9 +67,8 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="{{ "/" | relURL }}" class="nav-logo">
-      <span class="prompt">$</span>
+      <i class="fas fa-campground" aria-hidden="true"></i>
       <span class="nav-logo-title">{{ .Site.Title }}</span>
-      <span class="cursor"></span>
     </a>
     <button type="button" class="theme-toggle" aria-label="夜モードに切り替え">
       <span class="theme-icon theme-icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span>
@@ -98,7 +97,7 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-logo">$ {{ .Site.Title }}</div>
+    <div class="footer-logo">{{ .Site.Title }}</div>
     <div class="footer-links">
       {{ with .Site.Params.social.github }}
         <a href="https://github.com/{{ . }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>

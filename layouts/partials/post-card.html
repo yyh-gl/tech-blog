@@ -21,7 +21,7 @@
     {{ end }}
     <div class="post-card-footer">
       <a href="{{ .RelPermalink }}" class="read-more">
-        <i class="fas fa-terminal" aria-hidden="true"></i> read_more()
+        {{ i18n "read_more" }}
       </a>
       {{ if .Site.Params.ReadingTime }}
         <span class="reading-time"><i class="far fa-clock" aria-hidden="true"></i> {{ .ReadingTime }}min</span>
