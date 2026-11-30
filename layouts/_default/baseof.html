@@ -96,6 +96,8 @@
 </main>
 
 <footer class="site-footer">
+  {{ $illus := .Site.Params.illustrations }}
+  <div class="footer-strip" style="{{ printf "--footer-day: url(%s); --footer-night: url(%s);" ($illus.footerDay | relURL) ($illus.footerNight | relURL) | safeCSS }}" aria-hidden="true"></div>
   <div class="footer-inner">
     <div class="footer-logo">{{ .Site.Title }}</div>
     <div class="footer-links">

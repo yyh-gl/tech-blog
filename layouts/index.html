@@ -1,11 +1,9 @@
 {{ define "main" }}
+{{ $illus := .Site.Params.illustrations }}
 <section class="hero">
   <div class="hero-text">
     <div class="hero-title-row">
       <h1>{{ .Site.Title }}</h1>
-      <div class="hero-capybara hero-capybara--sp">
-        <img src="{{ "/img/site/capybara.webp" | relURL }}" alt="妻作：カピバラ" title="妻作：カピバラ">
-      </div>
     </div>
     <p class="hero-desc">{{ .Site.Params.intro.paragraph | safeHTML }}</p>
     <div class="hero-tags">
@@ -46,10 +44,14 @@
       {{ end }}
     </div>
   </div>
-  <div class="hero-capybara hero-capybara--pc">
-    <img src="{{ "/img/site/capybara.webp" | relURL }}" alt="妻作：カピバラ" title="妻作：カピバラ">
-  </div>
 </section>
+
+<div class="hero-band" style="{{ printf "--scene-day: url(%s); --scene-night: url(%s);" ($illus.heroDay | relURL) ($illus.heroNight | relURL) | safeCSS }}">
+  <div class="hero-stage">
+    <span class="hero-fire-glow" aria-hidden="true"></span>
+    <img class="hero-capybara-img" src="{{ "/img/site/capybara.webp" | relURL }}" alt="妻作：カピバラ" title="妻作：カピバラ">
+  </div>
+</div>
 
 {{ $posts := where .Site.RegularPages "Type" "post" }}
 {{ $posts = $posts | first 6 }}
