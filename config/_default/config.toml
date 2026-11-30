@@ -33,19 +33,19 @@ src = "img/main/logo.webp"
 alt = "yyh-gl's icon"
 
 [params.illustrations]
-heroDay = "/img/site/camp/placeholder/hero-day.svg"
-heroNight = "/img/site/camp/placeholder/hero-night.svg"
-footerDay = "/img/site/camp/placeholder/footer-day.svg"
-footerNight = "/img/site/camp/placeholder/footer-night.svg"
-notFoundDay = "/img/site/camp/placeholder/404-day.svg"
-notFoundNight = "/img/site/camp/placeholder/404-night.svg"
+heroDay = "/img/site/camp/hero-day.webp"
+heroNight = "/img/site/camp/hero-night.webp"
+footerDay = "/img/site/camp/footer-day.webp"
+footerNight = "/img/site/camp/footer-night.webp"
+notFoundDay = "/img/site/camp/404-day.webp"
+notFoundNight = "/img/site/camp/404-night.webp"
 
 [params.illustrations.icons]
-latest = "/img/site/camp/placeholder/icon-mug.svg"
-blog = "/img/site/camp/placeholder/icon-lantern.svg"
-categories = "/img/site/camp/placeholder/icon-signpost.svg"
-stats = "/img/site/camp/placeholder/icon-binoculars.svg"
-about = "/img/site/camp/placeholder/icon-tent.svg"
+latest = "/img/site/camp/icon-mug.webp"
+blog = "/img/site/camp/icon-lantern.webp"
+categories = "/img/site/camp/icon-signpost.webp"
+stats = "/img/site/camp/icon-binoculars.webp"
+about = "/img/site/camp/icon-tent.webp"
 
 [params.social]
 github = "yyh-gl"

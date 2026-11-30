@@ -31,19 +31,19 @@
   --radius: 8px;
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 
-  --footer-bg: light-dark(#4F6B3F, #1F2E26);
+  --footer-bg: light-dark(#4A4030, #141F1F);
   --footer-text: light-dark(#F5EEDF, #EDE4D3);
-  --footer-text-muted: light-dark(color-mix(in srgb, #F5EEDF 92%, #4F6B3F), color-mix(in srgb, #EDE4D3 80%, #1F2E26));
-  --footer-strip-ratio: 6.67;
+  --footer-text-muted: light-dark(color-mix(in srgb, #F5EEDF 92%, #4A4030), color-mix(in srgb, #EDE4D3 80%, #141F1F));
+  --footer-strip-ratio: 3168 / 1344;
 
   --hero-band-h-sp: 220px;
-  --scene-ratio: 21 / 9;
-  --capy-x: 63%;
-  --capy-bottom: 6%;
-  --capy-w: 12%;
-  --fire-x: 55%;
-  --fire-y: 84%;
-  --hero-focus-x: .58;
+  --scene-ratio: 3168 / 1344;
+  --capy-x: 52%;
+  --capy-bottom: 18%;
+  --capy-w: 13%;
+  --fire-x: 37%;
+  --fire-y: 77%;
+  --hero-focus-x: .45;
 
   --font-heading: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
   --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
@@ -67,9 +67,9 @@
     --btn-text: #F5EEDF;
     --inline-code-bg: #E3D5B8;
     --inline-code-text: #5A3A28;
-    --footer-bg: #4F6B3F;
+    --footer-bg: #4A4030;
     --footer-text: #F5EEDF;
-    --footer-text-muted: color-mix(in srgb, #F5EEDF 92%, #4F6B3F);
+    --footer-text-muted: color-mix(in srgb, #F5EEDF 92%, #4A4030);
   }
 
   :root[data-theme="dark"] {
@@ -84,9 +84,9 @@
     --btn-text: #1A2233;
     --inline-code-bg: #2A3850;
     --inline-code-text: #D9CBB5;
-    --footer-bg: #1F2E26;
+    --footer-bg: #141F1F;
     --footer-text: #EDE4D3;
-    --footer-text-muted: color-mix(in srgb, #EDE4D3 80%, #1F2E26);
+    --footer-text-muted: color-mix(in srgb, #EDE4D3 80%, #141F1F);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -102,9 +102,9 @@
       --btn-text: #1A2233;
       --inline-code-bg: #2A3850;
       --inline-code-text: #D9CBB5;
-      --footer-bg: #1F2E26;
+      --footer-bg: #141F1F;
       --footer-text: #EDE4D3;
-      --footer-text-muted: color-mix(in srgb, #EDE4D3 80%, #1F2E26);
+      --footer-text-muted: color-mix(in srgb, #EDE4D3 80%, #141F1F);
     }
   }
 }
@@ -399,11 +399,11 @@ a {
   position: absolute;
   left: var(--fire-x);
   top: var(--fire-y);
-  width: 10%;
+  width: 5%;
   aspect-ratio: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 80%, transparent) 0%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 70%, transparent) 0%, transparent 70%);
   display: none;
   pointer-events: none;
 }
@@ -415,12 +415,12 @@ a {
 
 @keyframes fire-flicker {
   0%, 100% {
-    opacity: .55;
+    opacity: .35;
     transform: translate(-50%, -50%) scale(.9);
   }
 
   50% {
-    opacity: .9;
+    opacity: .6;
     transform: translate(-50%, -50%) scale(1.08);
   }
 }
@@ -1479,7 +1479,7 @@ code[class*="language-"] {
 .not-found-art {
   width: 100%;
   max-width: 280px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 2400 / 1792;
   margin: 0 auto 1rem;
   background-image: var(--notfound-day);
   background-size: contain;
