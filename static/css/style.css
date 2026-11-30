@@ -1,28 +1,49 @@
 /* =========================================================
    Tech Blog — Custom Theme
-   Base color: #6495ED (Cornflower Blue)
+   森の緑と焚き火オレンジのキャンプテーマ。昼夜はlight-dark()で切替。
    ========================================================= */
 
 :root {
-  --blue: #6495ED;
-  --blue-dark: #4a7cd4;
-  --blue-light: #8db3f5;
-  --blue-dim: rgba(100, 149, 237, 0.15);
-  --bg: #0d1117;
-  --bg2: #161b22;
-  --bg3: #21262d;
-  --border: #30363d;
-  --text: #e6edf3;
-  --text-muted: #8b949e;
-  --text-code: #79c0ff;
-  --green: #3fb950;
-  --orange: #f0883e;
-  --red: #f85149;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+
+  --bg: light-dark(#F5EEDF, #1A2233);
+  --text: light-dark(#3A2E26, #EDE4D3);
+  --text-muted: light-dark(#6B5A4C, #B8ADA0);
+  --primary: light-dark(#3F6B47, #8DBF8A);
+  --accent: light-dark(#D9692E, #F2A65A);
+  --line: light-dark(#3A2E26, rgba(237, 228, 211, .4));
+  --surface: light-dark(#EDE3CC, #222B40);
+  --btn-text: light-dark(#F5EEDF, #1A2233);
+
+  --code-bg: #1A2233;
+  --code-text: #EDE4D3;
+  --code-border: #30405A;
+
+  --sketch-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sketch-2: 15px 255px 15px 225px / 225px 15px 255px 15px;
+  --sketch-3: 225px 15px 255px 15px / 15px 255px 15px 225px;
+
   --radius: 8px;
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+  /* 旧トークンへの一時的なエイリアス。ステップ5の書き直しが終わるまでの移行用で、そこで削除する */
+  --blue: var(--primary);
+  --blue-dark: var(--primary);
+  --blue-light: var(--accent);
+  --blue-dim: color-mix(in srgb, var(--primary) 15%, transparent);
+  --bg2: var(--surface);
+  --bg3: var(--surface);
+  --border: var(--line);
+  --text-code: var(--code-text);
+  --green: var(--primary);
+  --orange: var(--accent);
+  --red: #D9692E;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --font-sans: 'Noto Sans JP', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
 /* ── Reset ─────────────────────────────────────────── */
 *, *::before, *::after {
@@ -135,6 +156,39 @@ a:hover {
 .nav-links a:hover, .nav-links a.active {
   color: var(--blue);
   background: var(--blue-dim);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  background: var(--blue-dim);
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: inline;
 }
 
 .nav-toggle {
