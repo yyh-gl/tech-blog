@@ -26,6 +26,10 @@
   --radius: 8px;
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 
+  --font-heading: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+
   /* 旧トークンへの一時的なエイリアス。ステップ5の書き直しが終わるまでの移行用で、そこで削除する */
   --blue: var(--primary);
   --blue-dark: var(--primary);
@@ -38,8 +42,6 @@
   --green: var(--primary);
   --orange: var(--accent);
   --red: #D9692E;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-  --font-sans: 'Noto Sans JP', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 [data-theme="light"] { color-scheme: light; }
@@ -58,7 +60,7 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -103,7 +105,7 @@ a:hover {
 }
 
 .nav-logo {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1rem;
   color: var(--blue);
@@ -142,7 +144,7 @@ a:hover {
 }
 
 .nav-links a {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .8rem;
   color: var(--text-muted);
   padding: .4rem .75rem;
@@ -272,7 +274,7 @@ a:hover {
 }
 
 .hero h1 {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--blue);
@@ -294,7 +296,7 @@ a:hover {
 }
 
 .hero-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .75rem;
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -348,7 +350,7 @@ a:hover {
 }
 
 .hero-social a {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .75rem;
   color: var(--text-muted);
   display: flex;
@@ -375,7 +377,7 @@ a:hover {
 }
 
 .section-header h2 {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 1rem;
   color: var(--text-muted);
 }
@@ -440,7 +442,7 @@ a:hover {
 }
 
 .post-card-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .72rem;
   color: var(--text-muted);
 }
@@ -452,7 +454,7 @@ a:hover {
 }
 
 .post-card-cat {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .68rem;
   background: var(--blue-dim);
   color: var(--blue-light);
@@ -513,7 +515,7 @@ a:hover {
 }
 
 .read-more {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .75rem;
   color: var(--blue);
   display: flex;
@@ -526,7 +528,7 @@ a:hover {
 }
 
 .reading-time {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .72rem;
   color: var(--text-muted);
 }
@@ -538,7 +540,7 @@ a:hover {
 }
 
 .view-more a {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .85rem;
   color: var(--blue);
   border: 1px solid var(--border);
@@ -567,7 +569,7 @@ a:hover {
 }
 
 .post-breadcrumb {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .78rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
@@ -598,7 +600,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: .75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .78rem;
   color: var(--text-muted);
 }
@@ -617,7 +619,7 @@ a:hover {
 }
 
 .post-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .72rem;
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -801,7 +803,7 @@ a:hover {
 
 .post-content th {
   background: var(--bg3);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--blue-light);
 }
 
@@ -846,7 +848,7 @@ a:hover {
 }
 
 .post-nav .nav-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .7rem;
   color: var(--text-muted);
 }
@@ -869,7 +871,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .78rem;
   color: var(--text-muted);
   border: 1px solid var(--border);
@@ -892,7 +894,7 @@ a:hover {
 }
 
 .list-header h1 {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   color: var(--blue);
   display: flex;
@@ -905,7 +907,7 @@ a:hover {
 }
 
 .list-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .8rem;
   color: var(--text-muted);
   margin-top: .5rem;
@@ -923,7 +925,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: .5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .85rem;
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -956,7 +958,7 @@ a:hover {
   margin: 2rem 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .85rem;
 }
 
@@ -1023,7 +1025,7 @@ a:hover {
 }
 
 .about-profile-handle {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--blue);
@@ -1042,7 +1044,7 @@ a:hover {
 }
 
 .about-social a {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .75rem;
   color: var(--text-muted);
   display: flex;
@@ -1095,14 +1097,14 @@ a:hover {
 }
 
 .stat-card .stat-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
   color: var(--blue);
 }
 
 .stat-card .stat-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .78rem;
   color: var(--text-muted);
   margin-top: .25rem;
@@ -1116,7 +1118,7 @@ a:hover {
 .stats-table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .85rem;
 }
 
@@ -1179,14 +1181,14 @@ a:hover {
 }
 
 .ranking-rank {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .85rem;
   color: var(--blue);
   min-width: 2rem;
 }
 
 .ranking-chars {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .78rem;
   color: var(--text-muted);
   min-width: 6rem;
@@ -1199,7 +1201,7 @@ a:hover {
 }
 
 .ranking-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .72rem;
   color: var(--text-muted);
 }
@@ -1279,7 +1281,7 @@ a:hover {
 }
 
 .footer-logo {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .85rem;
   color: var(--blue);
 }
@@ -1292,7 +1294,7 @@ a:hover {
 }
 
 .footer-links a {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .75rem;
   color: var(--text-muted);
   transition: color .2s;
@@ -1303,7 +1305,7 @@ a:hover {
 }
 
 .footer-copy {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: .72rem;
   color: var(--text-muted);
 }
@@ -1325,7 +1327,7 @@ code[class*="language-"], pre[class*="language-"] {
 }
 
 .not-found .code-404 {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 6rem;
   font-weight: 700;
   color: var(--blue);
@@ -1334,7 +1336,7 @@ code[class*="language-"], pre[class*="language-"] {
 }
 
 .not-found h1 {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   color: var(--text);
   margin: .5rem 0 1rem;
@@ -1349,7 +1351,7 @@ code[class*="language-"], pre[class*="language-"] {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   font-size: .85rem;
   background: var(--blue);
   color: #fff;
