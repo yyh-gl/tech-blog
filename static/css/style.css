@@ -202,6 +202,12 @@ a {
   gap: .35rem;
 }
 
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .nav-links a:hover, .nav-links a.active {
   color: var(--primary-strong);
   background: var(--primary-tint);

@@ -84,11 +84,15 @@
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
     </button>
+    {{ $icons := $.Site.Params.illustrations.icons }}
     <ul class="nav-links" id="nav-links">
       {{ range .Site.Menus.main }}
         <li>
           <a href="{{ .URL | relURL }}" aria-label="{{ .Name }}"{{ if eq $.RelPermalink (.URL | relURL) }} class="active"{{ end }}>
-            {{ .Pre | safeHTML }}&nbsp;<span>{{ .Name }}</span>
+            {{ with index $icons .Identifier }}
+              <img class="nav-icon" src="{{ . | relURL }}" width="20" height="20" alt="">
+            {{ end }}
+            <span>{{ .Name }}</span>
           </a>
         </li>
       {{ end }}
