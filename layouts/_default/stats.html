@@ -1,6 +1,9 @@
 {{ define "main" }}
 <div class="list-header">
-  <h1><span class="prompt">$ </span>{{ .Title }}</h1>
+  <h1>
+    <img class="section-icon" src="{{ .Site.Params.illustrations.icons.stats | relURL }}" width="48" height="48" alt="">
+    {{ .Title }}
+  </h1>
 </div>
 
 {{ $blogPages := where .Site.RegularPages "Section" "blog" }}
@@ -51,26 +54,26 @@
 {{ end }}
 
 <div class="section-header">
-  <h2><span class="cmd-prefix">$ </span><span class="cmd-text">基本統計</span></h2>
+  <h2>基本統計</h2>
   <div class="divider"></div>
 </div>
 <div class="stats-grid">
   <div class="stat-card">
     <div class="stat-value">{{ $totalPosts }}</div>
-    <div class="stat-label">// 総投稿数</div>
+    <div class="stat-label">総投稿数</div>
   </div>
   <div class="stat-card">
     <div class="stat-value">{{ $avgChars }}</div>
-    <div class="stat-label">// 平均文字数</div>
+    <div class="stat-label">平均文字数</div>
   </div>
   <div class="stat-card">
     <div class="stat-value">{{ $totalChars }}</div>
-    <div class="stat-label">// 総文字数</div>
+    <div class="stat-label">総文字数</div>
   </div>
 </div>
 
 <div class="section-header">
-  <h2><span class="cmd-prefix">$ </span><span class="cmd-text">年別投稿数</span></h2>
+  <h2>年別投稿数</h2>
   <div class="divider"></div>
 </div>
 <div class="stats-table-wrap">
@@ -100,7 +103,7 @@
 </div>
 
 <div class="section-header">
-  <h2><span class="cmd-prefix">$ </span><span class="cmd-text">カテゴリー別統計</span></h2>
+  <h2>カテゴリー別統計</h2>
   <div class="divider"></div>
 </div>
 <div class="stats-table-wrap">
@@ -136,7 +139,7 @@
 </div>
 
 <div class="section-header">
-  <h2><span class="cmd-prefix">$ </span><span class="cmd-text">文字数ランキング (Top 10)</span></h2>
+  <h2>文字数ランキング（Top 10）</h2>
   <div class="divider"></div>
 </div>
 {{ $pageList := slice }}

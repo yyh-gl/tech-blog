@@ -1,7 +1,9 @@
 {{ define "main" }}
+{{ $illus := .Site.Params.illustrations }}
 <div class="not-found">
   <div class="code-404">404</div>
-  <h1>Page Not Found</h1>
+  <div class="not-found-art" style="{{ printf "--notfound-day: url(%s); --notfound-night: url(%s);" ($illus.notFoundDay | relURL) ($illus.notFoundNight | relURL) | safeCSS }}" aria-hidden="true"></div>
+  <h1>道に迷ってしまったようです</h1>
   <p>お探しのページは見つかりませんでした。</p>
   <a href="{{ "/" | relURL }}" class="btn"><i class="fas fa-home" aria-hidden="true"></i> ホームへ戻る</a>
 </div>

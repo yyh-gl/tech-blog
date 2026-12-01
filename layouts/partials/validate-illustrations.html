@@ -1,0 +1,20 @@
+{{ $illus := .Site.Params.illustrations }}
+{{ if not $illus }}
+  {{ errorf "params.illustrations が設定されていません" }}
+{{ else }}
+  {{ range slice "heroDay" "heroNight" "footerDay" "footerNight" "notFoundDay" "notFoundNight" }}
+    {{ if not (index $illus .) }}
+      {{ errorf "params.illustrations.%s が設定されていません" . }}
+    {{ end }}
+  {{ end }}
+  {{ $icons := $illus.icons }}
+  {{ if not $icons }}
+    {{ errorf "params.illustrations.icons が設定されていません" }}
+  {{ else }}
+    {{ range slice "latest" "blog" "categories" "stats" "about" }}
+      {{ if not (index $icons .) }}
+        {{ errorf "params.illustrations.icons.%s が設定されていません" . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

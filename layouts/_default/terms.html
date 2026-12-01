@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="list-header">
-  <h1><span class="prompt">$ </span>{{ .Title }}</h1>
+  <h1>{{ partial "section-icon.html" . }}{{ .Title }}</h1>
 </div>
 <div class="taxonomy-grid">
   {{ range .Data.Terms.ByCount }}

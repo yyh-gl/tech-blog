@@ -5,12 +5,6 @@
       <a href="{{ "/" | relURL }}">Home</a>
       <span class="sep">/</span>
       <a href="{{ "/blog/" | relURL }}">Blog</a>
-      {{ with .Params.categories }}
-        {{ range first 1 . }}
-          <span class="sep">/</span>
-          <a href="{{ partial "category-url.html" . }}">{{ . }}</a>
-        {{ end }}
-      {{ end }}
     </div>
     <h1>{{ .Title }}</h1>
     <div class="post-meta">
@@ -18,9 +12,9 @@
       {{ with .Params.author }}<span class="meta-item"><i class="far fa-user"></i> {{ . }}</span>{{ end }}
       {{ if .Site.Params.ReadingTime }}<span class="meta-item"><i class="far fa-clock"></i> {{ .ReadingTime }} min read</span>{{ end }}
     </div>
-    {{ with .Params.tags }}
-      <div class="post-tags">
-        {{ range . }}<span class="post-tag">#{{ . }}</span>{{ end }}
+    {{ with .Params.categories }}
+      <div class="post-categories">
+        {{ range . }}<a href="{{ partial "category-url.html" . }}" class="post-category">{{ . }}</a>{{ end }}
       </div>
     {{ end }}
   </header>

@@ -6,6 +6,23 @@
   <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default .Site.Params.meta.description }}">
   <meta name="author" content="{{ .Params.author | default .Site.Params.meta.author }}">
+  <meta name="color-scheme" content="light dark">
+  {{ partial "validate-illustrations.html" . }}
+
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch (e) {}
+      if (stored !== 'light' && stored !== 'dark') {
+        stored = null;
+      }
+      var theme = stored || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 
   <!-- OGP -->
   <meta property="og:site_name" content="{{ .Site.Title }}">
@@ -32,10 +49,10 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}?v={{ substr (crypto.SHA1 (readFile "static/css/style.css")) 0 8 }}">
   <link rel="stylesheet" href="{{ "/css/prism.css" | relURL }}">
 
   <!-- Font Awesome -->
@@ -55,20 +72,27 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="{{ "/" | relURL }}" class="nav-logo">
-      <span class="prompt">$</span>
+      <i class="fas fa-campground" aria-hidden="true"></i>
       <span class="nav-logo-title">{{ .Site.Title }}</span>
-      <span class="cursor"></span>
     </a>
+    <button type="button" class="theme-toggle" aria-label="夜モードに切り替え">
+      <span class="theme-icon theme-icon-sun"><i class="fas fa-sun" aria-hidden="true"></i></span>
+      <span class="theme-icon theme-icon-moon"><i class="fas fa-moon" aria-hidden="true"></i></span>
+    </button>
     <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-links">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
     </button>
+    {{ $icons := $.Site.Params.illustrations.icons }}
     <ul class="nav-links" id="nav-links">
       {{ range .Site.Menus.main }}
         <li>
           <a href="{{ .URL | relURL }}" aria-label="{{ .Name }}"{{ if eq $.RelPermalink (.URL | relURL) }} class="active"{{ end }}>
-            {{ .Pre | safeHTML }}&nbsp;<span>{{ .Name }}</span>
+            {{ with index $icons .Identifier }}
+              <img class="nav-icon" src="{{ . | relURL }}" width="20" height="20" alt="">
+            {{ end }}
+            <span>{{ .Name }}</span>
           </a>
         </li>
       {{ end }}
@@ -81,8 +105,11 @@
 </main>
 
 <footer class="site-footer">
+  {{ $illus := .Site.Params.illustrations }}
+  <div class="footer-strip" style="{{ printf "--footer-day: url(%s); --footer-night: url(%s);" ($illus.footerDay | relURL) ($illus.footerNight | relURL) | safeCSS }}" aria-hidden="true"></div>
+  <div class="footer-body">
   <div class="footer-inner">
-    <div class="footer-logo">$ {{ .Site.Title }}</div>
+    <div class="footer-logo">{{ .Site.Title }}</div>
     <div class="footer-links">
       {{ with .Site.Params.social.github }}
         <a href="https://github.com/{{ . }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
@@ -110,10 +137,12 @@
       &copy; {{ now.Year }} yyh-gl &mdash; Built with <span class="heart">&#9829;</span> &amp; Hugo
     </p>
   </div>
+  </div>
 </footer>
 
 <script src="{{ "/js/prism.js" | relURL }}"></script>
 <script src="{{ "/js/nav.js" | relURL }}"></script>
+<script src="{{ "/js/theme.js" | relURL }}"></script>
 {{ block "scripts" . }}{{ end }}
 </body>
 </html>

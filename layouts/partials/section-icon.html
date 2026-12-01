@@ -1,0 +1,6 @@
+{{ $icons := .Site.Params.illustrations.icons }}
+{{ if and (eq .Kind "section") (eq .Section "blog") }}
+  <img class="section-icon" src="{{ $icons.blog | relURL }}" width="48" height="48" alt="">
+{{ else if and (or (eq .Kind "term") (eq .Kind "taxonomy")) (eq .Data.Plural "categories") }}
+  <img class="section-icon" src="{{ $icons.categories | relURL }}" width="48" height="48" alt="">
+{{ end }}
