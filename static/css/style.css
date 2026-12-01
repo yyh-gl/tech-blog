@@ -741,14 +741,14 @@ a {
   gap: .3rem;
 }
 
-.post-tags {
+.post-categories {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
   margin-top: .75rem;
 }
 
-.post-tag {
+.post-category {
   font-family: var(--font-body);
   font-size: .72rem;
   color: var(--text);
@@ -758,11 +758,11 @@ a {
   clip-path: polygon(4% 0%, 96% 0%, 100% 30%, 98% 70%, 100% 100%, 0% 100%, 2% 70%, 0% 30%);
 }
 
-.post-tags .post-tag:nth-child(odd) {
+.post-categories .post-category:nth-child(odd) {
   transform: rotate(-2deg);
 }
 
-.post-tags .post-tag:nth-child(even) {
+.post-categories .post-category:nth-child(even) {
   transform: rotate(2deg);
 }
 
