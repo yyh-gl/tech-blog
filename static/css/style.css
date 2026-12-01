@@ -34,7 +34,7 @@
   --footer-bg: light-dark(#4A4030, #141F1F);
   --footer-text: light-dark(#F5EEDF, #EDE4D3);
   --footer-text-muted: light-dark(color-mix(in srgb, #F5EEDF 92%, #4A4030), color-mix(in srgb, #EDE4D3 80%, #141F1F));
-  --footer-strip-ratio: 3168 / 1344;
+  --footer-strip-ratio: calc(3168 / 1344 / .48);
 
   --hero-band-h-sp: 220px;
   --scene-ratio: 3168 / 1344;
