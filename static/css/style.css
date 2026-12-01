@@ -208,6 +208,13 @@ a {
   flex-shrink: 0;
 }
 
+@media (min-width: 769px) {
+  .nav-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 .nav-links a:hover, .nav-links a.active {
   color: var(--primary-strong);
   background: var(--primary-tint);
