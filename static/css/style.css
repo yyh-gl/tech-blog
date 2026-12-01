@@ -766,6 +766,13 @@ a {
   transform: rotate(2deg);
 }
 
+.post-category:focus-visible,
+.post-card-cat:focus-visible {
+  clip-path: none;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .post-featured-img {
   max-width: 800px;
   width: 100%;
