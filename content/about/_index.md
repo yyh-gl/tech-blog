@@ -217,6 +217,7 @@ APIサーバおよびWebフロントの開発に参加。
 
 - [DMM.go（引退済み）](https://dmm.connpass.com/event/157222/)
 - [入門Go言語仕様輪読会](https://gospecreading.connpass.com/event/202388/)
+- [Kotlin Fest 2026](https://2026.kotlinfest.dev/) コアスタッフ
 
 # 技術同人誌
 
