@@ -8,7 +8,7 @@ description = "ジョーク多めでおもしろい"
 type = "post"
 draft = false
 [[images]]
-  src = "img/2026/12/tdd/featured.webp"
+  src = "img/2026/12/test-driven-development-by-example-jp/featured.webp"
   alt = "featured"
   stretch = "stretchH"
 +++
